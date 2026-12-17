@@ -6,20 +6,14 @@ That single sentence is the whole entry, written exactly as below.
 """
 
 import os
-from pathlib import Path
 
 EXCUSE = "One cookie left is not dessert, it's a hostage situation, and I negotiated with my mouth."
 
 
-def entry_path() -> Path:
-    """Resolve entry.txt inside the output directory (cwd by default)."""
-    return Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or ".") / "entry.txt"
-
-
 def main() -> None:
-    path = entry_path()
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(EXCUSE + "\n", encoding="utf-8")
+    path = os.path.join(os.environ.get("MAKEFUN_OUTPUT_DIR", "."), "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(EXCUSE + "\n")
 
 
 if __name__ == "__main__":
